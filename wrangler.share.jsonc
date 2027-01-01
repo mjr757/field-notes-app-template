@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The public portfolio site. Its address must match SHARE_URL in wrangler.jsonc.
+  // Its database login, field_notes_share, can only run share.open_link and share.note_link.
+  "name": "field-notes-share",
+  "main": "worker/share.tsx",
+  "routes": [{ "pattern": "SHARE.YOUR-DOMAIN.example", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "hyperdrive": [{ "binding": "DB", "id": "YOUR_SHARE_HYPERDRIVE_ID", "localConnectionString": "postgres://share_local:local-only@127.0.0.1:5432/field_notes" }],
+  // Request logs would record each link's secret address, so they're off.
+  "observability": { "enabled": false }
+}

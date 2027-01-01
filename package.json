@@ -1,0 +1,42 @@
+{
+  "name": "field-notes",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler dev --port 5173 --host localhost:5173 --var SHARE_URL:http://localhost:5180",
+    "build": "vite build && node scripts/pack-site.ts && tsc --noEmit",
+    "test": "vitest run",
+    "test:sql": "scripts/test-sql.sh",
+    "test:e2e": "node tests/e2e.mjs && node tests/e2e-pages.mjs && node tests/e2e-people.mjs && node tests/e2e-portfolio.mjs",
+    "db:demo": "scripts/local-db.sh demo",
+    "deploy": "npm run build && wrangler deploy",
+    "dev:share": "wrangler dev -c wrangler.share.jsonc --port 5180 --inspector-port 9340 --host localhost:5180",
+    "test:restore": "scripts/test-restore.sh"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^6.0.3",
+    "hono": "^5.0.4",
+    "jose": "^6.3.1",
+    "marked": "^18.4.2",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.2"
+  }
+}

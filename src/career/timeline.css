@@ -1,0 +1,6 @@
+/* The plain career timeline (src/career/Timeline.tsx), in the app and on the shared page. */
+.tl{position:relative;overflow-x:auto;padding:8px 2px 14px}.tl-in{position:relative}
+.tl-dots{position:relative;height:34px}.tl-dot{position:absolute;top:4px;width:26px;height:26px;margin-left:-13px;border-radius:50%}.tl-dot::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--accent);border:2px solid var(--accent)}.tl-dot.open::before{background:none}.tl-dot.fade{opacity:.3}button.tl-dot:hover::before{inset:4px}
+.tl-jobs{position:relative;height:92px}.tl-job{position:absolute;display:flex;flex-direction:column;justify-content:flex-start;top:0;bottom:0;padding:10px 12px;overflow:hidden;background:var(--up);border:1px solid var(--line);border-right:0;line-height:1.25;font-size:15px;overflow-wrap:anywhere}.tl-job:last-child{border-right:1px solid var(--line)}.tl-job b,.tl-job span{display:block}.tl-job span{margin-top:3px;font-size:14px;color:var(--dim)}button.tl-job:hover{background:var(--tint)}.tl-job.on{background:var(--tint);box-shadow:inset 0 3px var(--accent)}
+.tl-years{position:relative;height:28px;font-size:14px;color:var(--dim)}.tl-years span{position:absolute;top:0;bottom:0;padding:5px 0 0 5px;border-left:1px solid var(--line);white-space:nowrap}
+.tl-next{position:sticky;left:0;min-height:44px}

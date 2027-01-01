@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // The private app. Replace everything in CAPITALS with your own. docs/SETUP.md says where each one comes from.
+  "name": "field-notes",
+  "main": "worker/index.ts",
+  // The only address. The free workers.dev and preview addresses stay off, so nothing sits outside the sign-in rule.
+  "routes": [{ "pattern": "APP.YOUR-DOMAIN.example", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Pages are packed into the Worker (scripts/pack-site.ts), so every request goes through the sign-in check.
+  // Query caching must stay OFF on this connection,
+  // or a saved change can look unsaved for up to a minute.
+  "hyperdrive": [{
+    "binding": "DB", "id": "YOUR_PRIVATE_HYPERDRIVE_ID",
+    "localConnectionString": "postgres://app_local:local-only@127.0.0.1:5432/field_notes"
+  }],
+  "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "field-notes-backups" }],
+  "vars": {
+    "TIME_ZONE": "America/New_York", // decides when 5am is for the reminder email
+    "APP_URL": "https://APP.YOUR-DOMAIN.example", // the link in the reminder email
+    "MAIL_FROM": "reminders@YOUR-DOMAIN.example", // on a domain with Cloudflare Email Routing
+    "SHARE_URL": "https://SHARE.YOUR-DOMAIN.example" // where portfolio links open: the field-notes-share Worker
+  },
+  "send_email": [{ "name": "MAIL" }], // needs Email Routing, with your own address verified. Remove it if you don't want the reminder
+  "browser": { "binding": "BROWSER" }, // makes the portfolio PDF on a phone
+  "triggers": { "crons": ["23 8 * * *", "0 * * * *"] }, // the nightly backup, and an hourly check for 5am where you are
+  // TEAM_DOMAIN, POLICY_AUD and ALLOWED_EMAIL are set as secrets on Cloudflare. Without them nobody gets in.
+  "observability": { "enabled": true }
+}

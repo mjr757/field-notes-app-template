@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local work. Only honored when the address is localhost.
+LOCAL_DEV="yes"
