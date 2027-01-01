@@ -47,7 +47,7 @@ Look at two or three different directions as pictures before you build one. Colo
 ## 3. What you track
 | Question | Where the answer goes |
 |---|---|
-| Do you have deals, or something like them: projects, cases, grants, launches, clients? | If not, take **Deals** and **Dashboard** out of `src/shell/Nav.tsx`. Their code can stay |
+| Do you have deals, or something like them: renewals and expansions in customer success, projects, cases, campaigns, grants, launches? | If not, take **Deals** and **Dashboard** out of `src/shell/Nav.tsx`. Their code can stay |
 | What do you call one? | The words in `src/deals/` and `docs/guide/deals.md` |
 | What steps does one go through, in order? Which step means it's finished? | `STAGES` in `src/deals/logic.ts`, and a new migration that updates `private.stage` |
 | What types are there? | `TYPES` in `src/deals/logic.ts`, and a new migration that updates `private.deal_type` |

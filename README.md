@@ -20,7 +20,18 @@ You write a few lines about your day. The good parts become career bullets, in y
 
 ![The Dashboard, with invented sample data](docs/pictures/dashboard.png)
 
-It was built for someone who helps sell software. The setup interview below helps you fit it to other work, and give it your own name and look.
+## Who it's for
+It was made for someone in sales, so it starts with deals, quotas and win rates. It can be adapted to almost any job, because the career record, journal, people, portfolio, resume and promotion pages work the same for everyone. Only **Deals** and **Dashboard** are about sales, and you can change what they track or leave them out.
+
+| If you work in | Deals could become |
+|---|---|
+| **Customer success** | Renewals, expansions, rollouts or accounts you turned around |
+| **Support or operations** | Big cases, fixes or process changes |
+| **Product, engineering or design** | Projects and launches |
+| **Marketing** | Campaigns |
+| **Teaching, research or nonprofit work** | Programs, studies or grants |
+
+The setup interview below asks what you do and helps you make the change, along with your own name and look.
 
 ## Customers are described, never named
 You describe each customer, such as "Regional bank" or "The grocery chain." There is no field for a company's name anywhere in the app or its database. If you type something that reads like a legal company name, the app asks for a description instead. If you bring in a spreadsheet, its names stay on your screen and only your descriptions are saved.

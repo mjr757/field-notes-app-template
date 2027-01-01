@@ -19,7 +19,7 @@ async function go(width) {
   const drawer = p.locator("#drawer"), toast = p.locator("#toast");
 
   const btn = (n, o = {}) => p.getByRole("button", { name: n, exact: true, ...o }), dbtn = (n) => drawer.getByRole("button", { name: n, exact: true });
-  { const asked = [], on = (r) => { if (r.url().includes("/api/state")) asked.push(r.url()); }; p.on("request", on); const page = await p.goto(url); await p.getByRole("heading", { name: "Jordan Sample" }).waitFor(); p.off("request", on);
+  { const asked = [], on = (r) => { if (r.url().includes("/api/state")) asked.push(r.url()); }; p.on("request", on); const page = await p.goto(url); await p.getByRole("heading", { name: "Avery Collins" }).waitFor(); p.off("request", on);
     assert.equal(asked.length, 0, "the record comes with the page"); assert.equal(page.headers()["cache-control"], "no-store", "a device never stores the page, because the record is in it"); assert.equal(await p.locator("#record").count(), 0); }
   await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(1900); await shot("career");
   assert.ok(await p.evaluate(() => { const r = document.querySelector(".tl-job:last-child").getBoundingClientRect(); return r.left < innerWidth && r.right <= innerWidth + 4; }), "the timeline opens at today");
