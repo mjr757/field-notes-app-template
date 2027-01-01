@@ -1,7 +1,7 @@
 -- FAKE DATA ONLY. The person, companies, stories, numbers and quotes are all invented. Customers are descriptions, as they are everywhere in the app.
 -- Dates are written as if today were December 22, 2026, then moved by whole weeks so the sample always ends about now.
 create temp table t as select :'today'::date as today, ((:'today'::date - date '2026-12-22') / 7) * 7 as shift;
-insert into private.profile (name, tagline, next_role, location, email, linkedin, education) values ('Avery Collins', 'From stocking shelves to showing whole companies a better way to do it.', 'Lead Sales Engineer', 'City, State', 'sample@example.com', 'linkedin.com/in/example', 'B.A. Geography, Example University');
+insert into private.profile (name, tagline, next_role, location, email, linkedin, education) values ('Your Name', 'From stocking shelves to showing whole companies a better way to do it.', 'Lead Sales Engineer', 'City, State', 'sample@example.com', 'linkedin.com/in/example', 'B.A. Geography, Example University');
 insert into private.role (id, company, title, start_date, end_date, summary, scope, grew) values
  ('00000000-0000-0000-0000-000000000011','Fernhollow Outfitters','Stockroom Lead','2016-02-01','2017-08-31','First job with keys to the building. Ran the back room of a busy outdoor store.','Team of 4','Learned that the count on the screen is only a guess until someone walks the aisle.'),
  ('00000000-0000-0000-0000-000000000012','Bluewick Delivery','Dispatch Coordinator','2017-09-01','2020-06-30','Planned the day for a fleet of local delivery vans, then planned how to plan it faster.','18 vans, two depots','Moved from fixing each bad day to fixing the reason for it.'),
@@ -45,8 +45,8 @@ select ('40000000-0000-0000-0000-0000000000' || k)::uuid, ('00000000-0000-0000-0
 insert into private.accomplishment_person (accomplishment_id, person_id)
 select ('40000000-0000-0000-0000-0000000000' || v.k)::uuid, p.id from (values ('15','Theo Marsh'),('13','Theo Marsh'),('13','Grace Lindholm'),('12','Ines Duarte'),('12','Ben Castillo'),('11','Ruth Okafor'),('18','Dana Ruiz'),('20','Omar Haddad'),('20','Priya Shah')) as v(k, who) join private.person p on p.name = v.who;
 insert into private.kudos (quote, from_name, from_role, permission, accomplishment_id) values
- ('Avery asks the question everyone else is too polite to ask, and then helps you answer it.','Dana Ruiz','Teammate','agreed','40000000-0000-0000-0000-000000000018'),
- ('If a customer is stuck, I call Avery first.','Lena Brandt','Account executive','not_asked',null);
+ ('They ask the question everyone else is too polite to ask, and then help you answer it.','Dana Ruiz','Teammate','agreed','40000000-0000-0000-0000-000000000018'),
+ ('If a customer is stuck, this is who I call first.','Lena Brandt','Account executive','not_asked',null);
 update private.audience set pitch = 'I help customers see what software will do with their own stock before they buy it.', strengths = '{Proving value,Executive conversations,Technical depth}' where sort = 1;
 update private.audience set pitch = 'I build the demos, checklists and habits that make a whole team better.', strengths = '{Coaching,Building programs}' where sort = 2;
 update private.accomplishment set in_portfolio = metric not in ('300 jackets', '5 weeks', '1 day');
